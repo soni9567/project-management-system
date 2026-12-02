@@ -99,7 +99,7 @@ The application provides role-based access control for Admin, Project Manager an
 ### Clone Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/soni9567/project-management-system.git
 cd project-management-system
 ```
 
