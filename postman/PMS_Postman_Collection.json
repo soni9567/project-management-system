@@ -1,0 +1,1719 @@
+{
+  "info": {
+    "_postman_id": "d8398fbf-d417-4b67-936a-ea7fb2263f00",
+    "name": "PMS - Laravel API Tests (Fixed URLs - Port 8001)",
+    "description": "31-request ordered end-to-end workflow for the Laravel 13 Project Management System. Every request has an explicit full URL beginning with http://127.0.0.1:8001/api to avoid unresolved baseUrl/empty URL errors. Collection variables hold demo credentials, tokens and IDs. Run in order using Collection Runner. Creates temporary test projects and a task, verifies role rules and business logic, then deletes those temporary records. It does not delete existing project data.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    {
+      "key": "adminEmail",
+      "value": "admin@example.com",
+      "type": "string"
+    },
+    {
+      "key": "adminPassword",
+      "value": "Admin@12345",
+      "type": "string"
+    },
+    {
+      "key": "managerEmail",
+      "value": "manager@example.com",
+      "type": "string"
+    },
+    {
+      "key": "managerPassword",
+      "value": "Manager@12345",
+      "type": "string"
+    },
+    {
+      "key": "developerEmail",
+      "value": "developer@example.com",
+      "type": "string"
+    },
+    {
+      "key": "developerPassword",
+      "value": "Developer@12345",
+      "type": "string"
+    },
+    {
+      "key": "projectTitle",
+      "value": "PMS Postman Run Project",
+      "type": "string"
+    },
+    {
+      "key": "emptyProjectTitle",
+      "value": "PMS Postman Empty Project",
+      "type": "string"
+    },
+    {
+      "key": "taskTitle",
+      "value": "PMS Postman Run Task",
+      "type": "string"
+    },
+    {
+      "key": "updatedTaskTitle",
+      "value": "PMS Postman Updated Task",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "managerToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "developerToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "managerId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "developerId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "projectId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "emptyProjectId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "taskId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Login as Admin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/login",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "login"
+          ],
+          "port": "8001"
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\",\n  \"device_name\": \"postman-admin\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Admin login succeeds\", function () { pm.response.to.have.status(200); });",
+              "const j = pm.response.json();",
+              "pm.collectionVariables.set(\"adminToken\", j.token);",
+              "pm.collectionVariables.set(\"adminId\", String(j.user.id));",
+              "pm.test(\"Admin token and role returned\", function () { pm.expect(j.token).to.be.a(\"string\"); pm.expect(j.user.role).to.eql(\"admin\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Login as Project Manager",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/login",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "login"
+          ],
+          "port": "8001"
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{managerEmail}}\",\n  \"password\": \"{{managerPassword}}\",\n  \"device_name\": \"postman-manager\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Manager login succeeds\", function () { pm.response.to.have.status(200); });",
+              "const j = pm.response.json();",
+              "pm.collectionVariables.set(\"managerToken\", j.token);",
+              "pm.collectionVariables.set(\"managerId\", String(j.user.id));",
+              "pm.test(\"Manager role returned\", function () { pm.expect(j.user.role).to.eql(\"project_manager\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Login as Developer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/login",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "login"
+          ],
+          "port": "8001"
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{developerEmail}}\",\n  \"password\": \"{{developerPassword}}\",\n  \"device_name\": \"postman-developer\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Developer login succeeds\", function () { pm.response.to.have.status(200); });",
+              "const j = pm.response.json();",
+              "pm.collectionVariables.set(\"developerToken\", j.token);",
+              "pm.collectionVariables.set(\"developerId\", String(j.user.id));",
+              "pm.test(\"Developer role returned\", function () { pm.expect(j.user.role).to.eql(\"developer\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Get authenticated Admin profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/user",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "user"
+          ],
+          "port": "8001"
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Admin profile is returned\", function () { pm.response.to.have.status(200); });",
+              "const j = pm.response.json();",
+              "pm.test(\"Profile belongs to admin\", function () { pm.expect(j.data.role).to.eql(\"admin\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Manager creates a project",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{managerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/projects",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "projects"
+          ],
+          "port": "8001"
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"{{projectTitle}}\",\n  \"description\": \"Project created by Postman collection run.\",\n  \"start_date\": \"2026-12-02\",\n  \"end_date\": \"2027-01-31\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Project created\", function () { pm.response.to.have.status(201); });",
+              "const j = pm.response.json();",
+              "pm.collectionVariables.set(\"projectId\", String(j.data.id));",
+              "pm.test(\"Project creator is present\", function () { pm.expect(j.data.created_by).to.eql(Number(pm.collectionVariables.get(\"managerId\"))); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Manager creates an empty project for 0% dashboard test",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{managerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/projects",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "projects"
+          ],
+          "port": "8001"
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"{{emptyProjectTitle}}\",\n  \"description\": \"This project intentionally has no tasks.\",\n  \"start_date\": \"2026-12-02\",\n  \"end_date\": \"2027-01-31\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Empty project created\", function () { pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set(\"emptyProjectId\", String(pm.response.json().data.id));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 - Assign developer to project",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{managerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/projects/{{projectId}}/members",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "projects",
+            "{{projectId}}",
+            "members"
+          ],
+          "port": "8001"
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"developer_ids\": [{{developerId}}]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Developer assignment succeeds\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Assignment message returned\", function () { pm.expect(pm.response.json().message).to.eql(\"Developers assigned successfully.\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 - Reject non-developer as project member",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{managerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/projects/{{projectId}}/members",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "projects",
+            "{{projectId}}",
+            "members"
+          ],
+          "port": "8001"
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"developer_ids\": [{{managerId}}]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Non-developer assignment is rejected\", function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 - Developer can see assigned project",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{developerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/projects",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "projects"
+          ],
+          "port": "8001"
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Developer can list assigned projects\", function () { pm.response.to.have.status(200); });",
+              "const rows = pm.response.json().data || [];",
+              "const id = Number(pm.collectionVariables.get(\"projectId\"));",
+              "pm.test(\"Assigned project is visible\", function () { pm.expect(rows.some(p => p.id === id)).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 - Manager views project details",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{managerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/projects/{{projectId}}",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "projects",
+            "{{projectId}}"
+          ],
+          "port": "8001"
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Project details returned\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Assigned developer is included\", function () { pm.expect(pm.response.json().data.developers.length).to.be.greaterThan(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 - Manager updates own project",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{managerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/projects/{{projectId}}",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "projects",
+            "{{projectId}}"
+          ],
+          "port": "8001"
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Project description updated through Postman.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Project update succeeds\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 - Manager creates a task",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{managerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/tasks",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "tasks"
+          ],
+          "port": "8001"
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"{{taskTitle}}\",\n  \"description\": \"Task created by the Postman collection.\",\n  \"project_id\": {{projectId}},\n  \"assigned_to\": {{developerId}},\n  \"priority\": \"high\",\n  \"status\": \"todo\",\n  \"due_date\": \"2026-12-10\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Task created\", function () { pm.response.to.have.status(201); });",
+              "const j = pm.response.json();",
+              "pm.collectionVariables.set(\"taskId\", String(j.data.id));",
+              "pm.test(\"Task assigned to selected developer\", function () { pm.expect(j.data.assigned_to).to.eql(Number(pm.collectionVariables.get(\"developerId\"))); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 - Reject task due date outside project dates",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{managerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/tasks",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "tasks"
+          ],
+          "port": "8001"
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Invalid due date task\",\n  \"project_id\": {{projectId}},\n  \"assigned_to\": {{developerId}},\n  \"priority\": \"medium\",\n  \"status\": \"todo\",\n  \"due_date\": \"2027-02-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Due date outside project range is rejected\", function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 - Developer lists own tasks with filters",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{developerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/tasks?project_id={{projectId}}&developer_id={{developerId}}&status=todo&priority=high&page=1",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "tasks"
+          ],
+          "query": [
+            {
+              "key": "project_id",
+              "value": "{{projectId}}"
+            },
+            {
+              "key": "developer_id",
+              "value": "{{developerId}}"
+            },
+            {
+              "key": "status",
+              "value": "todo"
+            },
+            {
+              "key": "priority",
+              "value": "high"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ],
+          "port": "8001"
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Filtered task list succeeds\", function () { pm.response.to.have.status(200); });",
+              "const rows = pm.response.json().data || [];",
+              "pm.test(\"Assigned task appears\", function () { pm.expect(rows.some(t => t.id === Number(pm.collectionVariables.get(\"taskId\")))).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 - Developer views own task",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{developerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/tasks/{{taskId}}",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}"
+          ],
+          "port": "8001"
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Developer can view own task\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 - Developer cannot jump Todo directly to Completed",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{developerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/tasks/{{taskId}}/status",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}",
+            "status"
+          ],
+          "port": "8001"
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"completed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Todo to Completed is blocked\", function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 - Developer moves task to In Progress",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{developerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/tasks/{{taskId}}/status",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}",
+            "status"
+          ],
+          "port": "8001"
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"in_progress\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Todo to In Progress succeeds\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Status is in_progress\", function () { pm.expect(pm.response.json().data.status).to.eql(\"in_progress\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 - Developer completes task from In Progress",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{developerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/tasks/{{taskId}}/status",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}",
+            "status"
+          ],
+          "port": "8001"
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"completed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"In Progress to Completed succeeds\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Task is completed\", function () { pm.expect(pm.response.json().data.status).to.eql(\"completed\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 - Developer cannot reopen completed task",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{developerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/tasks/{{taskId}}/status",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}",
+            "status"
+          ],
+          "port": "8001"
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"todo\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Developer cannot reopen completed task\", function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 - Manager reopens completed task",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{managerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/tasks/{{taskId}}/status",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}",
+            "status"
+          ],
+          "port": "8001"
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"todo\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Manager can reopen completed task\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Task is reopened\", function () { pm.expect(pm.response.json().data.status).to.eql(\"todo\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 - Developer updates own task title",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{developerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/tasks/{{taskId}}",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}"
+          ],
+          "port": "8001"
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"{{updatedTaskTitle}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Developer can update own task title\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Updated title returned\", function () { pm.expect(pm.response.json().data.title).to.eql(pm.collectionVariables.get(\"updatedTaskTitle\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "22 - Developer adds task comment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{developerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/tasks/{{taskId}}/comments",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}",
+            "comments"
+          ],
+          "port": "8001"
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"body\": \"Comment added from the Postman collection run.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Task comment created\", function () { pm.response.to.have.status(201); });",
+              "pm.test(\"Comment author is present\", function () { pm.expect(pm.response.json().data.user.name).to.be.a(\"string\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "23 - Developer cannot delete task",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{developerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/tasks/{{taskId}}",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}"
+          ],
+          "port": "8001"
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Developer task deletion is forbidden\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "24 - Admin dashboard statistics",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/dashboard",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "dashboard"
+          ],
+          "port": "8001"
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Admin dashboard succeeds\", function () { pm.response.to.have.status(200); });",
+              "const d = pm.response.json().data;",
+              "pm.test(\"Dashboard metrics are numeric\", function () { [\"total_projects\", \"total_tasks\", \"completed_tasks\", \"pending_tasks\", \"overdue_tasks\"].forEach(k => pm.expect(d[k]).to.be.a(\"number\")); });",
+              "const emptyId = Number(pm.collectionVariables.get(\"emptyProjectId\"));",
+              "const empty = d.project_wise_completion.find(p => p.project_id === emptyId);",
+              "pm.test(\"Project with no tasks has 0% completion\", function () { pm.expect(empty.completion_percentage).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "25 - Project Manager dashboard",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{managerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/dashboard",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "dashboard"
+          ],
+          "port": "8001"
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Manager dashboard succeeds\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "26 - Developer dashboard",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{developerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/dashboard",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "dashboard"
+          ],
+          "port": "8001"
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Developer dashboard succeeds\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "27 - Manager deletes test task",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{managerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/tasks/{{taskId}}",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}"
+          ],
+          "port": "8001"
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Manager can delete task\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "28 - Manager deletes test project",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{managerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/projects/{{projectId}}",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "projects",
+            "{{projectId}}"
+          ],
+          "port": "8001"
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Manager can delete own project\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "29 - Manager deletes empty test project",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{managerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/projects/{{emptyProjectId}}",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "projects",
+            "{{emptyProjectId}}"
+          ],
+          "port": "8001"
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Manager can delete own empty project\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "30 - Developer logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{developerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/logout",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "logout"
+          ],
+          "port": "8001"
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Developer logout succeeds\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "31 - Revoked developer token is rejected",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{developerToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8001/api/user",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "path": [
+            "api",
+            "user"
+          ],
+          "port": "8001"
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Revoked token cannot access profile\", function () { pm.response.to.have.status(401); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
