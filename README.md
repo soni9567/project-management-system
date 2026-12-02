@@ -1,4 +1,3 @@
-
 # Project Management System (PMS)
 
 A REST API-based Project Management System developed using Laravel 13, PHP 8.5, MySQL and Laravel Sanctum.
@@ -22,6 +21,7 @@ The application provides role-based access control for Admin, Project Manager an
 ## 3. User Roles
 
 ### Admin
+
 - Full system access.
 - Manage projects and users.
 - Assign developers to projects.
@@ -29,6 +29,7 @@ The application provides role-based access control for Admin, Project Manager an
 - View dashboard statistics.
 
 ### Project Manager
+
 - Create projects.
 - Manage projects created by themselves.
 - Assign developers to their projects.
@@ -37,6 +38,7 @@ The application provides role-based access control for Admin, Project Manager an
 - Monitor project progress.
 
 ### Developer
+
 - View assigned projects.
 - View assigned tasks.
 - Update own tasks.
@@ -47,18 +49,21 @@ The application provides role-based access control for Admin, Project Manager an
 ## 4. Core Features
 
 ### Authentication
+
 - Login using Laravel Sanctum.
 - Logout and token revocation.
 - Authenticated user profile.
 - Role-based middleware.
 
 ### Project Management
+
 - Create, list, view, update and delete projects.
 - Assign developers to projects.
 - Validate project start and end dates.
 - Restrict Project Managers to their own projects.
 
 ### Task Management
+
 - Create and update tasks.
 - Assign tasks to project developers.
 - Priority: Low, Medium, High.
@@ -67,6 +72,7 @@ The application provides role-based access control for Admin, Project Manager an
 - Search, filter and paginate tasks.
 
 ### Task Business Rules
+
 - Tasks must belong to valid projects.
 - Developers must be project members before assignment.
 - Developers can only access their assigned tasks.
@@ -75,10 +81,12 @@ The application provides role-based access control for Admin, Project Manager an
 - Only Admin or Project Manager can reopen completed tasks.
 
 ### Comments
+
 - Add comments to accessible tasks.
 - Associate comments with users and tasks.
 
 ### Dashboard
+
 - Total projects.
 - Total tasks.
 - Completed tasks.
@@ -176,11 +184,11 @@ http://127.0.0.1:8001
 
 These accounts are provided by the development seeder.
 
-| Role | Email | Password |
-|---|---|---|
-| Admin | admin@example.com | Admin@12345 |
-| Project Manager | manager@example.com | Manager@12345 |
-| Developer | developer@example.com | Developer@12345 |
+| Role            | Email                 | Password        |
+| --------------- | --------------------- | --------------- |
+| Admin           | admin@example.com     | Admin@12345     |
+| Project Manager | manager@example.com   | Manager@12345   |
+| Developer       | developer@example.com | Developer@12345 |
 
 Change these credentials before any production deployment.
 
@@ -199,40 +207,50 @@ Accept: application/json
 
 ### Authentication
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | /login | Login |
-| POST | /logout | Logout |
-| GET | /user | Current authenticated user |
+| Method | Endpoint | Description                |
+| ------ | -------- | -------------------------- |
+| POST   | /login   | Login                      |
+| POST   | /logout  | Logout                     |
+| GET    | /user    | Current authenticated user |
+
+### User Management (Admin Only)
+
+| Method | Endpoint      | Description |
+| ------ | ------------- | ----------- |
+| GET    | /users        | List users  |
+| POST   | /users        | Create user |
+| GET    | /users/{user} | View user   |
+| PUT    | /users/{user} | Update user |
+| DELETE | /users/{user} | Delete user |
 
 ### Projects
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | /projects | List projects |
-| POST | /projects | Create project |
-| GET | /projects/{project} | View project |
-| PUT | /projects/{project} | Update project |
-| DELETE | /projects/{project} | Delete project |
-| POST | /projects/{project}/members | Assign developers |
+| Method | Endpoint                    | Description       |
+| ------ | --------------------------- | ----------------- |
+| GET    | /projects                   | List projects     |
+| POST   | /projects                   | Create project    |
+| GET    | /projects/{project}         | View project      |
+| PUT    | /projects/{project}         | Update project    |
+| DELETE | /projects/{project}         | Delete project    |
+| POST   | /projects/{project}/members | Assign developers |
 
 ### Tasks
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | /tasks | List and filter tasks |
-| POST | /tasks | Create task |
-| GET | /tasks/{task} | View task |
-| PUT | /tasks/{task} | Update task |
-| PATCH | /tasks/{task}/status | Update status |
-| DELETE | /tasks/{task} | Delete task |
+| Method | Endpoint             | Description           |
+| ------ | -------------------- | --------------------- |
+| GET    | /tasks               | List and filter tasks |
+| POST   | /tasks               | Create task           |
+| GET    | /tasks/{task}        | View task             |
+| PUT    | /tasks/{task}        | Update task           |
+| PATCH  | /tasks/{task}/status | Update status         |
+| DELETE | /tasks/{task}        | Delete task           |
 
 ### Comments and Dashboard
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | /tasks/{task}/comments | Add task comment |
-| GET | /dashboard | Dashboard statistics |
+| Method | Endpoint               | Description          |
+| ------ | ---------------------- | -------------------- |
+| POST   | /tasks/{task}/comments | Add task comment     |
+| GET    | /dashboard             | Dashboard statistics |
 
 ## 8. Task Listing Filters
 
